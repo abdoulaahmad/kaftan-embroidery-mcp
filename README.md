@@ -2,24 +2,55 @@
 
 <!-- mcp-name: io.github.abdoulaahmad/kaftan-embroidery-mcp -->
 
-[![PyPI](https://img.shields.io/pypi/v/kaftan-embroidery-mcp?label=PyPI)](https://pypi.org/project/kaftan-embroidery-mcp/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](#licence-and-thanks)
-[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-listed-7A5AF8)](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.abdoulaahmad/kaftan-embroidery-mcp)
-[![Status: early, not yet sewn](https://img.shields.io/badge/status-early%2C%20not%20yet%20sewn-orange)](#limits-and-status)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/placket.png" alt="A placket strip of diamonds and stars inside a ladder border, drawn from its machine file" width="100%">
+</p>
 
-**Ask an AI assistant for kaftan embroidery in plain words and get a checked machine
-file back.** This is an MCP server: it gives the assistant seven tools that turn
-ornament drawn on a grid, one square per cross-stitch, into a DST (Tajima) file, read
-that file back to check it, and draw a preview from the file itself.
+<p align="center">
+  <b>Ask an AI assistant for kaftan embroidery in plain words and get a checked machine file back.</b>
+</p>
 
-**Jump to:** [Quick start](#quick-start) · [Your first design](#your-first-design) ·
-[Drawing a motif](#drawing-a-motif) · [Tool reference](#tool-reference) ·
-[Troubleshooting](#troubleshooting)
+<p align="center">
+  <a href="https://pypi.org/project/kaftan-embroidery-mcp/"><img src="https://img.shields.io/pypi/v/kaftan-embroidery-mcp?label=PyPI" alt="PyPI version"></a>
+  <a href="https://www.python.org/downloads/"><img src="https://img.shields.io/badge/python-3.10%2B-blue" alt="Python 3.10 or newer"></a>
+  <a href="#licence-and-thanks"><img src="https://img.shields.io/badge/licence-MIT-green" alt="Licence: MIT"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.abdoulaahmad/kaftan-embroidery-mcp"><img src="https://img.shields.io/badge/MCP%20Registry-listed-7A5AF8" alt="Listed in the MCP Registry"></a>
+  <a href="https://github.com/abdoulaahmad/kaftan-embroidery-mcp"><img src="https://img.shields.io/github/stars/abdoulaahmad/kaftan-embroidery-mcp?style=flat&label=GitHub%20stars" alt="GitHub stars"></a>
+  <a href="#limits-and-status"><img src="https://img.shields.io/badge/status-early%2C%20not%20yet%20sewn-orange" alt="Status: early, not yet sewn"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Quick_start-2563EB?style=for-the-badge" alt="Quick start"></a>
+  <a href="#your-first-design"><img src="https://img.shields.io/badge/First_design-7A5AF8?style=for-the-badge" alt="Your first design"></a>
+  <a href="#drawing-a-motif"><img src="https://img.shields.io/badge/Draw_a_motif-B8892D?style=for-the-badge" alt="Drawing a motif"></a>
+  <a href="#tool-reference"><img src="https://img.shields.io/badge/Tools-0F766E?style=for-the-badge" alt="Tool reference"></a>
+  <a href="#troubleshooting"><img src="https://img.shields.io/badge/Troubleshooting-B3262B?style=for-the-badge" alt="Troubleshooting"></a>
+</p>
+
+This is an MCP server: it gives an AI assistant seven tools that turn ornament drawn
+on a grid, one square per cross-stitch, into a DST (Tajima) file, read that file back
+to check it, and draw a preview from the file itself.
 
 > **Status: early, and not yet sewn.** Every file is checked on screen, square by
 > square against its design, but no file from this code has been through a machine
 > yet. Sew any new file on scrap fabric with backing before the real garment.
+
+## See it sew
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/stitching.gif" alt="Animation of the tulip medallion motif being sewn stitch by stitch, gold thread first and then lavender" width="320"><br>
+      <sub>The built-in <code>tulip_medallion</code> sewn stitch by stitch, in the order the machine sews it: 560 stitches, gold first, then lavender.</sub>
+    </td>
+    <td align="center" width="50%">
+      <a href="#your-first-design"><img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/pocket_ab.png" alt="A pocket with a double border, a star in each corner and the initials AB in the middle" width="290"></a><br>
+      <sub>A 124 × 152 mm pocket from one request: 6,031 stitches. <a href="#your-first-design">Follow it step by step.</a></sub>
+    </td>
+  </tr>
+</table>
+
+Every picture on this page is drawn from a machine file that these tools made.
 
 ## Contents
 
@@ -64,6 +95,8 @@ that file back to check it, and draw a preview from the file itself.
 Everything runs on your own computer. The server does not go online and needs no
 account or key.
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Quick start
 
 ### 1. Pick how to run it
@@ -93,7 +126,16 @@ settings below say `"command": "uvx"` with `"args": ["kaftan-embroidery-mcp"]`, 
 ### 2. Connect your AI app
 
 The server speaks standard MCP over stdio, so it works with any app that can start a
-local MCP server. Open the app you use:
+local MCP server.
+
+**One click.** These buttons add the server to the app for you. They use the `uvx`
+start command, so install [uv](https://docs.astral.sh/uv/) first.
+
+[![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_server-0098FF?style=for-the-badge)](https://insiders.vscode.dev/redirect/mcp/install?name=kaftan-embroidery&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22kaftan-embroidery-mcp%22%5D%7D)
+[![Install in VS Code Insiders](https://img.shields.io/badge/VS_Code_Insiders-Install_server-24BFA5?style=for-the-badge)](https://insiders.vscode.dev/redirect/mcp/install?name=kaftan-embroidery&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22uvx%22%2C%22args%22%3A%5B%22kaftan-embroidery-mcp%22%5D%7D&quality=insiders)
+[![Install in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](https://cursor.com/install-mcp?name=kaftan-embroidery&config=eyJjb21tYW5kIjoidXZ4IiwiYXJncyI6WyJrYWZ0YW4tZW1icm9pZGVyeS1tY3AiXX0%3D)
+
+**Or by hand.** Open the app you use:
 
 <details>
 <summary><b>Claude Code</b></summary>
@@ -231,6 +273,8 @@ My hoop is 200 by 300 mm. Does it fit? If not, split it.
 Export the pocket for a Brother machine.
 ```
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Your first design
 
 This is the second request above, followed step by step. The numbers are what the
@@ -280,6 +324,8 @@ Before the file goes to the machine:
 3. Set the threads on the machine in the order the tools report. DST stores no colours.
 4. Sew it once on scrap fabric with backing.
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Drawing a motif
 
 A motif is a small grid of letters. A capital letter is a thread, a dot is an empty
@@ -300,6 +346,11 @@ square, and one filled square becomes one cross-stitch. The assistant writes the
 The last row and the last column of a quarter are the middle of the motif, so they are
 not repeated: 3 × 3 becomes 5 × 5, and the usual 9 × 9 becomes 17 × 17. Mirroring in
 code is what makes the symmetry exact.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/small_diamond.png" alt="The 5 by 5 diamond as stitches: a gold outline around a lavender middle" width="150"><br>
+  <sub>The same 5 × 5 motif as the machine sews it: 13 crosses, 10 × 10 mm.</sub>
+</p>
 
 **Symmetry**
 
@@ -371,10 +422,25 @@ Rows `["..G", ".GX", "GL"]`:
 thread is tied off and trimmed between groups, and every trim costs time on the
 machine. The reply reports `trims` so the assistant can see the cost of a drawing.
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Built-in motifs
 
-Six motifs come with the package, each 17 × 17 squares (34 mm at a 2 mm cross). Open
-one to see its grid.
+Six motifs come with the package, each 17 × 17 squares (34 mm at a 2 mm cross). Click
+a picture to see it full size, or open a name below it to see the grid.
+
+<table>
+  <tr>
+    <td align="center"><a href="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_star.png"><img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_star.png" alt="The star motif" width="170"></a><br><code>star</code></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_tulip_medallion.png"><img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_tulip_medallion.png" alt="The tulip medallion motif" width="170"></a><br><code>tulip_medallion</code></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_diamond.png"><img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_diamond.png" alt="The diamond motif" width="170"></a><br><code>diamond</code></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_petal_flower.png"><img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_petal_flower.png" alt="The petal flower motif" width="170"></a><br><code>petal_flower</code></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_cross.png"><img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_cross.png" alt="The cross motif" width="170"></a><br><code>cross</code></td>
+    <td align="center"><a href="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_leaf_star.png"><img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/motif_leaf_star.png" alt="The leaf star motif" width="170"></a><br><code>leaf_star</code></td>
+  </tr>
+</table>
 
 <details>
 <summary><code>star</code>: 161 crosses (144 gold, 17 lavender)</summary>
@@ -526,6 +592,8 @@ GGLLLLLLLLLLLLLGG
 
 </details>
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Garment pieces and borders
 
 `compose_kaftan` builds three kinds of piece.
@@ -556,6 +624,26 @@ Three real pieces, as the server reported them:
 | Cuff, `petal_flower` and `cross`, 240 mm around and 46 mm deep, `line` border | 240 × 46 mm, 6 motifs, 1,122 crosses, 33 trims |
 | Pocket, `star` in the corners, initials AB, 124 × 152 mm, `double` border | 124 × 152 mm, 1,399 crosses, 6,031 stitches, 9 trims |
 
+<details>
+<summary><b>See the three pieces</b></summary>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/placket.png" alt="The placket: diamonds and stars in a row inside a ladder border" width="100%"><br>
+  <sub>The placket, turned on its side: 50 × 400 mm with a <code>ladder</code> border.</sub>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/cuff.png" alt="The cuff: petal flowers and crosses in a row inside a line border" width="100%"><br>
+  <sub>The cuff: 240 × 46 mm with a <code>line</code> border.</sub>
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/pocket_ab.png" alt="The pocket: a double border, a star in each corner and the initials AB" width="330"><br>
+  <sub>The pocket: 124 × 152 mm with a <code>double</code> border.</sub>
+</p>
+
+</details>
+
 When something does not fit, the reply says what to change. Asking for the same cuff
 only 40 mm deep returns:
 
@@ -564,12 +652,19 @@ A piece 17 crosses tall does not fit the 16 crosses left inside the border. Wide
 piece to at least 42 mm, use a smaller cross, or choose a narrower border.
 ```
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Monograms
 
 `create_monogram` sets up to six characters from a real font file on the computer. The
 letter shapes come from the font, not from a drawing, so they are never distorted.
 Each letter is laid over the grid, and a square becomes a cross when the letter covers
 at least half of it.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/abdoulaahmad/kaftan-embroidery-mcp/main/docs/images/monogram_ab.png" alt="The initials AB in Georgia Bold as gold cross-stitch" width="360"><br>
+  <sub>"AB" in Georgia Bold, 30 mm tall: 219 crosses.</sub>
+</p>
 
 <details>
 <summary><b>See "AB" in Georgia Bold, 30 mm tall, as a grid</b></summary>
@@ -625,6 +720,8 @@ letters at most 16 mm tall or choose where it goes with monogram_position and of
 Monograms are cross-stitch, like everything else here. Smooth satin lettering would
 need a different kind of digitizing.
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## How the stitches are made
 
 One square is one cross: two diagonal legs. At a 2 mm cross each leg is 2.83 mm long.
@@ -639,6 +736,8 @@ One square is one cross: two diagonal legs. At a 2 mm cross each leg is 2.83 mm 
   locking stitches, trimmed, and tied in again.
 - **One thread at a time.** Threads sew in the order the design lists them: gold, then
   lavender, by default.
+
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
 
 ## What the check looks at
 
@@ -657,6 +756,8 @@ Stitches that do not move the needle at all are reported as a warning. The repor
 gives the size, the stitch count, trims, thread changes and a rough sewing time.
 
 `ok` is `false` whenever `problems` is not empty.
+
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
 
 ## Hoops and long pieces
 
@@ -681,6 +782,8 @@ between motifs where it can:
 
 Each piece is centred in its own file. `starts_mm_from_top` says where its top edge
 sits on the whole design, for re-hooping.
+
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
 
 ## Fabric settings
 
@@ -708,6 +811,8 @@ and an `advice` note for each fabric:
 **None of these settings has been sewn.** They are starting points. After a test sew,
 edit the numbers or add fabrics of your own, and every later file uses them.
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Machine formats
 
 `digitize` always writes DST, which most commercial machines accept. `export` writes
@@ -727,6 +832,8 @@ count with the source.
 
 DST stores no thread colours, so set the threads on the machine in the order the tools
 report.
+
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
 
 ## Tool reference
 
@@ -906,6 +1013,8 @@ Returns the new file, the machines it is for, and its stitch count beside the so
 
 </details>
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Where files are kept
 
 Everything is saved in one workspace folder. It is the folder named by
@@ -923,6 +1032,8 @@ kaftan-embroidery/
 
 Every reply that writes a file gives its full path. To move your work to another
 computer, copy the `motifs` and `designs` folders.
+
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
 
 ## Use it from Python
 
@@ -943,6 +1054,8 @@ facts, png = pipeline.make_preview(ws, "band")
 
 print(made["files"][0]["stitches"], report["ok"], facts["saved"])
 ```
+
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
 
 ## Troubleshooting
 
@@ -1058,6 +1171,8 @@ Removing the package leaves your workspace folder and its designs in place.
 
 </details>
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Limits and status
 
 - **Not yet sewn.** The checks are done on screen. The first sewing of any design
@@ -1072,6 +1187,8 @@ Removing the package leaves your workspace folder and its designs in place.
 - **Tested on Windows with Python 3.12 only.** Nothing in the code is tied to Windows,
   but other systems have not been tried.
 
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Working on the code
 
 From a copy of the source:
@@ -1084,6 +1201,15 @@ pytest
 The pipeline is in `src/kaftan/`: `grid`, `motifs`, `compose`, `monogram`, `digitize`,
 `dstio`, `check`, `preview`, `workspace`, `pipeline` and `server`.
 
+The pictures on this page are made by `python docs/make_images.py`, which digitizes
+each piece and draws it from its machine file. Run it again after changing how
+stitches are made or drawn.
+
+Questions, problems and ideas are welcome in the
+[issue tracker](https://github.com/abdoulaahmad/kaftan-embroidery-mcp/issues).
+
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
 ## Licence and thanks
 
 MIT licence; see `LICENSE`.
@@ -1092,5 +1218,8 @@ Built on [pystitch](https://github.com/inkstitch/pystitch), which reads and writ
 embroidery files, [Pillow](https://github.com/python-pillow/Pillow) for previews and
 font shapes, and the [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk).
 
+- Source: [github.com/abdoulaahmad/kaftan-embroidery-mcp](https://github.com/abdoulaahmad/kaftan-embroidery-mcp)
 - PyPI: [kaftan-embroidery-mcp](https://pypi.org/project/kaftan-embroidery-mcp/)
 - MCP Registry name: `io.github.abdoulaahmad/kaftan-embroidery-mcp`
+
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>

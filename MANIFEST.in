@@ -2,6 +2,7 @@
 # Designs, machine files and tests stay out of it.
 prune tests
 prune scripts
+prune docs
 prune designs
 prune motifs
 prune out
