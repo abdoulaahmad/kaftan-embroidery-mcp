@@ -1,0 +1,10 @@
+# The source package holds the code, the README and the licence only.
+# Designs, machine files and tests stay out of it.
+prune tests
+prune scripts
+prune designs
+prune motifs
+prune out
+prune reference
+prune fonts
+exclude fabrics.json .mcp.json PROJECT_NOTES.md

@@ -1,0 +1,23 @@
+# Customer work and local files: never publish these.
+designs/
+motifs/
+out/
+reference/
+fonts/
+fabrics.json
+PROJECT_NOTES.md
+.mcp.json
+.claude/
+# Rebuilds this folder's own files from reference/; no use without them.
+scripts/
+# Sign-in files that publishing tools may leave behind.
+.mcpregistry_*
+.pypirc
+
+# Python and build leftovers
+.venv/
+dist/
+build/
+*.egg-info/
+__pycache__/
+.pytest_cache/

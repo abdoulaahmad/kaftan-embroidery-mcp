@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.abdoulaahmad/kaftan-embroidery-mcp",
+  "title": "Kaftan Embroidery",
+  "description": "Turns grid-drawn kaftan ornament and monograms into checked cross-stitch embroidery files (DST).",
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "kaftan-embroidery-mcp",
+      "version": "0.1.2",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "KAFTAN_WORKSPACE",
+          "description": "Folder where designs and machine files are kept. Without it, a folder called kaftan-embroidery in the home folder is used.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "filepath"
+        }
+      ]
+    }
+  ]
+}
