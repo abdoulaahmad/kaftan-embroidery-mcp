@@ -58,6 +58,7 @@ Every picture on this page is drawn from a machine file that these tools made.
 | --- | --- |
 | Install it and connect it to my AI app | [Quick start](#quick-start) |
 | See a whole job from request to machine file | [Your first design](#your-first-design) |
+| Start from a picture I already have | [Start from a picture](#start-from-a-picture) |
 | Understand how the assistant draws ornament | [Drawing a motif](#drawing-a-motif), [Built-in motifs](#built-in-motifs) |
 | Lay out a placket, a cuff or a pocket | [Garment pieces and borders](#garment-pieces-and-borders) |
 | Add customer initials | [Monograms](#monograms) |
@@ -91,6 +92,9 @@ Every picture on this page is drawn from a machine file that these tools made.
 | 4. Check | `check_design` | The DST is read back and compared with the design, square by square |
 | 5. Look | `preview` | A picture is drawn from the stitches in the file, not from the design |
 | 6. Convert | `export` | Only if your machine needs PES, JEF or another format |
+
+You can describe what you want in words or
+[give the assistant a clean picture](#start-from-a-picture) to redraw.
 
 Everything runs on your own computer. The server does not go online and needs no
 account or key.
@@ -273,6 +277,9 @@ My hoop is 200 by 300 mm. Does it fit? If not, split it.
 Export the pocket for a Brother machine.
 ```
 
+Already have a picture of the ornament? Attach it and see
+[Start from a picture](#start-from-a-picture).
+
 <p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
 
 ## Your first design
@@ -323,6 +330,62 @@ Before the file goes to the machine:
 2. Read `problems` in the check. It must be empty.
 3. Set the threads on the machine in the order the tools report. DST stores no colours.
 4. Sew it once on scrap fabric with backing.
+
+<p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
+
+## Start from a picture
+
+You can give the assistant a clean picture of an ornament instead of describing it.
+Attach the picture in your AI app and ask for the embroidery file:
+
+```text
+Here is a picture of the ornament for a pocket. Redraw it for cross-stitch in gold
+and black, about 120 mm wide, and make the machine file. The white is the fabric.
+Show me the preview so I can compare it with my picture.
+```
+
+The server never sees the picture. The assistant looks at it, redraws it on the grid,
+one square per cross, and then uses the same tools as for any other design. The result
+is a redraw in cross-stitch, not a traced copy.
+
+| A clean picture | Harder to redraw |
+| --- | --- |
+| Flat colours, two to four of them | Shading, gradients, a photo of real embroidery |
+| Sharp and seen straight on | Blurred, taken at an angle, or partly cut off |
+| A plain background | A patterned or textured background |
+| Lines at least one cross thick at the finished size | Hair-thin lines and tiny details |
+| A symmetric or repeating design | A design that is different everywhere |
+
+Tell the assistant three things with the picture:
+
+1. The finished size in millimetres, or the size of one cross.
+2. Which colours are thread, and which colour is the fabric and is not sewn.
+3. For a strip, how long it should be. The assistant draws one repeat and the tools
+   stack it to the length.
+
+<details>
+<summary><b>What to expect</b></summary>
+
+- **Detail follows the cross size.** A 50 mm strip at a 2 mm cross is only 25 squares
+  wide. Anything finer than one square is simplified or left out. A smaller cross, down
+  to 1 mm, keeps more detail and sews more stitches.
+- **Solid areas become many stitches.** A filled shape is sewn as a field of crosses, so
+  a picture with large filled areas makes a heavy file. Sew it on scrap fabric with firm
+  backing first.
+- **Symmetry is made exact.** The assistant draws half of a symmetric design, or one
+  repeat of a strip, and the tools mirror and repeat it. Small unevenness in the picture
+  disappears.
+- **Compare and correct.** Put the preview next to your picture and say what to change:
+  "make the frame two crosses thick", "leave out the small dots".
+- **Large pictures need an assistant that can run code.** It can then measure the
+  picture instead of judging it by eye. In a chat-only app, give one small motif at a
+  time.
+
+</details>
+
+This has been tried in Claude Code with a two-colour strip and pocket. How well it works
+in other apps depends on how well the assistant reads pictures. Use only pictures you
+have the right to use.
 
 <p align="right"><a href="#kaftan-embroidery-mcp">↑ Back to top</a></p>
 
